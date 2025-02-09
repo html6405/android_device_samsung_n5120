@@ -1,0 +1,2 @@
+allow misctrl vendor_file:file r_file_perms;
+allow misctrl self:capability { dac_override dac_read_search };

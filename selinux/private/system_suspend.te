@@ -1,2 +1,3 @@
 allow system_suspend kickstart:binder transfer;
-allow system_suspend sysfs_wake_lock:file { open read write };
+allow system_suspend sysfs_wake_lock:file r_file_perms;
+allow system_suspend vendor_file:file r_file_perms;

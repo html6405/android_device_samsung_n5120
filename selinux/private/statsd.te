@@ -1,0 +1,2 @@
+allow statsd same_process_hal_file:file rx_file_perms;
+allow statsd vendor_file:file r_file_perms;

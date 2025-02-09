@@ -4,3 +4,4 @@ allow servicemanager rild:file { open read };
 allow servicemanager radioreset:dir search;
 allow servicemanager radioreset:file { open read };
 allow servicemanager radioreset:process getattr;
+allow servicemanager vendor_file:file r_file_perms;

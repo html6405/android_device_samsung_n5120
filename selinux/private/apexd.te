@@ -1,0 +1,2 @@
+allow toolbox apexd:file r_file_perms;
+allow apexd vendor_file:file r_file_perms;

@@ -18,7 +18,6 @@
 /vendor/bin/param.sh                                      u:object_r:param_exec:s0
 /vendor/bin/tweaks.sh                               u:object_r:tweaks_exec:s0
 /vendor/bin/sensors.sh                               u:object_r:sensorenabler_exec:s0
-/vendor/bin/navbar.sh                                     u:object_r:navbar_exec:s0
 
 # Block labeling
 /dev/block/mmcblk0(.*)                                           u:object_r:boot_block_device:s0
@@ -42,6 +41,7 @@
 
 # Bluetooth
 /dev/ttySAC0                                                     u:object_r:hci_attach_dev:s0
+/efs/bluetooth(/.*)?                                    u:object_r:bluetooth_efs_file:s0
 /efs/bluetooth/bt_addr                                           u:object_r:bluetooth_data_file:s0
 /sys/devices/platform/bcm433[0-9]_bluetooth/rfkill/rfkill0/state     u:object_r:sysfs_bluetooth_writable:s0
 
@@ -59,10 +59,9 @@
 # WiFi
 /dev/rfkill                                                      u:object_r:rfkill_device:s0
 /efs/wifi/.mac.info                                              u:object_r:wifi_data_file:s0
-/data/.cid.info                                                  u:object_r:wifi_data_file:s0
-/data/.wifiver.info                                              u:object_r:wifi_data_file:s0
-/data/.psm.info                                                  u:object_r:wifi_data_file:s0
 /sys/module/dhd/parameters/firmware_path                         u:object_r:wifi_firmware_path:s0
+/sys/module/dhd/parameters/nvram_path                            u:object_r:wifi_firmware_path:s0
+/efs/wifi(/.*)?                                                  u:object_r:wifi_efs_file:s0
 /system/bin/clean_scratch_files                                  u:object_r:clean_scratch_files_exec:s0
 
 # Display
@@ -74,7 +73,6 @@
 /vendor/bin/macloader                                     u:object_r:macloader_exec:s0
 /system/bin/tinyplay                                             u:object_r:tinyplay_exec:s0
 /vendor/bin/hw/wpa_supplicant                                    u:object_r:hal_wifi_default_exec:s0
-/vendor/bin/main_route_table.sh                               u:object_r:main_route_table_exec:s0
 /vendor/bin/orientationd	                                 u:object_r:orientationd_exec:s0
 /vendor/bin/geomagneticd	                                 u:object_r:geomagneticd_exec:s0
 
@@ -95,11 +93,15 @@
 /(vendor|system/vendor)/lib/hw/hwcomposer.exynos4.so							            u:object_r:system_file:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.0-service\.exynos4412			u:object_r:hal_power_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss@[0-9]\.[0-9]-service\.exynos4		u:object_r:hal_gnss_default_exec:s0
-/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.samsung                    u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android.hardware.light-service.samsung 		                u:object_r:hal_light_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch@1\.0-service\.samsung                 u:object_r:hal_lineage_touch_default_exec:s0
 /vendor/bin/hw/android.hardware.authsecret@1.0-service                                      u:object_r:hal_authsecret_default_exec:s0
 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service.software                             u:object_r:hal_gatekeeper_default_exec:s0
 /vendor/bin/hw/android.hardware.ir@1.0-service.samsung                                      u:object_r:hal_ir_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android.hardware.usb@1.0-service.basic                       u:object_r:hal_usb_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android.hardware.audio.service.exynos4                       u:object_r:hal_audio_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor.lineage.trust@1.0-service                             u:object_r:hal_trust_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android.hardware.wifi@1.0-service-lazy.legacy                u:object_r:hal_wifi_default_exec:s0
 
 # LiveDisplay HAL
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.samsung-exynos    u:object_r:hal_lineage_livedisplay_exynos_exec:s0
@@ -142,13 +144,14 @@
 # Tombstones
 /tombstones                                                      u:object_r:system_data_file:s0
 /tombstones(/.*)?                                                u:object_r:tombstone_data_file:s0
+/tombstones/qcks(/.*)?				                             u:object_r:radio_data_file:s0
 
 # Sec-ril
 /efs/FactoryApp/keystr                                           u:object_r:efs_file:s0
 /efs/FactoryApp/factorymode                                      u:object_r:efs_file:s0
 /efs/FactoryApp/serial_no                                        u:object_r:efs_file:s0
-/data/data/com.android.providers.telephony/databases(/.*)?       u:object_r:radio_core_data_file:s0
-/data/data/com.android.providers.telephony/shared_prefs(/.*)?    u:object_r:radio_core_data_file:s0
+/data/data/com.android.providers.telephony/databases(/.*)?       u:object_r:radio_data_file:s0
+/data/data/com.android.providers.telephony/shared_prefs(/.*)?    u:object_r:radio_data_file:s0
 
 # Sockets
 /dev/socket/qmux_audio(/.*)?                                     u:object_r:socket_device:s0

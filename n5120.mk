@@ -28,7 +28,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/ueventd.smdk4x12.rc:recovery/root/ueventd.smdk4x12.rc \
     $(LOCAL_PATH)/rootdir/fstab.smdk4x12:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.smdk4x12 \
     $(LOCAL_PATH)/rootdir/fstab.smdk4x12:$(TARGET_COPY_OUT_RAMDISK)/fstab.smdk4x12 \
-    $(LOCAL_PATH)/rootdir/n5120-modem-staging.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/n5120-modem-staging.rc
+    $(LOCAL_PATH)/rootdir/n5120-modem-staging.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/n5120-modem-staging.rc \
+    $(LOCAL_PATH)/rootdir/zz-n5120-rild-apn.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-n5120-rild-apn.rc
 
 # Add support for SGH-I467M
 PRODUCT_COPY_FILES += \
@@ -47,7 +48,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 DEVICE_MANIFEST_FILE := $(LOCAL_PATH)/manifest.xml
 
 # Include device blobs first
-$(call inherit-product, vendor/samsung/n5120/n5120-vendor-blobs.mk)
+$(call inherit-product, device/samsung/n5120/vendor_compat.mk)
 
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk

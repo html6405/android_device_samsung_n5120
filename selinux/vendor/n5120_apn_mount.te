@@ -1,0 +1,4 @@
+# Expose only the two TelephonyProvider bind targets to the legacy RIL.
+type n5120_apn_mount_dir, file_type, data_file_type;
+allow init n5120_apn_mount_dir:dir { create_dir_perms mounton };
+allow rild n5120_apn_mount_dir:dir { getattr search };

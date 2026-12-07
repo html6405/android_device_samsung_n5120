@@ -187,3 +187,5 @@
 
 /sys/devices/virtual/sec/sec_touchkey(/.*)?                   u:object_r:sysfs_sec_touchkey:s0
 /sys/devices/virtual/sec/led(/.*)?                            u:object_r:sysfs_sec_led:s0
+
+/data/vendor/n5120-apn(/.*)? u:object_r:n5120_apn_mount_dir:s0

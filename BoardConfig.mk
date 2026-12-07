@@ -20,6 +20,13 @@
 -include device/samsung/kona-common/BoardConfigCommon.mk
 -include device/samsung/smdk4412-qcom-common/BoardCommonConfig.mk
 
+# First-stage init mounts RADIO after switching to the read-only system root.
+BOARD_ROOT_EXTRA_FOLDERS += firmware
+
+# QCKS stages modem files on a dedicated partition on this model.
+BOARD_ROOT_EXTRA_SYMLINKS := $(filter-out /data/tombstones:/tombstones,$(BOARD_ROOT_EXTRA_SYMLINKS))
+BOARD_ROOT_EXTRA_FOLDERS += tombstones
+
 LOCAL_PATH := device/samsung/n5120
 
 TARGET_SPECIFIC_HEADER_PATH += $(LOCAL_PATH)/include
@@ -45,9 +52,19 @@ TARGET_USERIMAGES_USE_F2FS := true
 RECOVERY_FSTAB_VERSION := 2
 
 # Selinux
-BOARD_SEPOLICY_DIRS += device/samsung/n5120/selinux/vendor
+# Shared Qualcomm service rules replace the identical local LTE copies.
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/private
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/n5120/selinux/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/n5120/selinux/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/n5120/selinux/private
 
 # assert
 TARGET_OTA_ASSERT_DEVICE := GT-N5120,n5120,konalte,konaltexx
+
+# QCOM BoardCommonConfig is included after Kona; retain the safe block OTA hooks.
+TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/kona-common/releasetools
+
+# Requires the matching shared file_contexts guard extension before building.
+# Retain this model's existing partition labels; never apply the N80xx numbering.
+BOARD_SEPOLICY_M4DEFS += target_exynos4_partition_layout=n5120

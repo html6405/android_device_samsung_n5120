@@ -1,8 +1,9 @@
-type macloader, domain;
-type macloader_exec, exec_type, file_type;
-init_daemon_domain(macloader);
+# macloader is declared by smdk4412-common policy.
+# macloader_exec is declared by smdk4412-common policy.
+# Shared policy supplies the macloader domain wiring.
 
 allow macloader efs_file:dir search;
+allow macloader wifi_efs_file:dir search;
 allow macloader efs_device_file:dir search;
 allow macloader wifi_data_file:file { read getattr open write setattr };
 allow macloader self:capability { dac_override dac_read_search };
@@ -12,3 +13,6 @@ allow macloader sysfs:file { open write };
 allow macloader unlabeled:dir search;
 
 
+
+# macloader replaces the CID metadata at startup.
+allow macloader wifi_vendor_info_file:file unlink;

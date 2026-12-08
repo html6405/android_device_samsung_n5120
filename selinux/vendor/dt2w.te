@@ -1,0 +1,2 @@
+# Kona S7301 controls; same interface as kona-common/selinux/vendor/dt2w.te.
+type sysfs_dt2w, fs_type, sysfs_type;

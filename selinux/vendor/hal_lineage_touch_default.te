@@ -1,1 +1,2 @@
 allow hal_lineage_touch_default sysfs:file { getattr open read };
+allow hal_lineage_touch_default sysfs_n5120_epen:file { getattr open read write };

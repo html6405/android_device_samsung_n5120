@@ -53,8 +53,6 @@ on post-fs-data
     chmod 660 /dev/socket/qmux_gps/qmux_connect_socket
 
 # Allow QMUX daemon to assign port open wait time
-    chown radio radio /sys/devices/virtual/hsicctl/hsicctl0/modem_wait
-    chmod 666 /sys/devices/virtual/hsicctl/hsicctl0/modem_wait
 
 # Waketime fot fast dormancy
     chown system radio /sys/devices/platform/mdm_hsic_pm0/waketime

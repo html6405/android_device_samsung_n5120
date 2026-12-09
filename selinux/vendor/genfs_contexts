@@ -3,8 +3,6 @@ genfscon sysfs /devices/virtual/sec/tsp/dt2w_enable u:object_r:sysfs_dt2w:s0
 genfscon sysfs /devices/virtual/sec/tsp/dt2w_timeout u:object_r:sysfs_dt2w:s0
 
 # QMUX opens the primary HSIC channel with a modem timeout.
-genfscon sysfs /devices/virtual/hsicctl u:object_r:n5120_sysfs_hsicctl:s0
-genfscon sysfs /devices/virtual/hsicctl/hsicctl0/modem_wait u:object_r:n5120_sysfs_modem_wait:s0
 
 # Wacom gesture mode is exposed through its sec class device.
 genfscon sysfs /devices/virtual/sec/sec_epen/epen_gestures u:object_r:sysfs_n5120_epen:s0

@@ -2,10 +2,8 @@
 # GFX
 
 # Binaries
-/vendor/bin/qmuxd                                         u:object_r:qmuxd_exec:s0
 /vendor/bin/efsks                                         u:object_r:kickstart_exec:s0
 /vendor/bin/ks                                            u:object_r:kickstart_exec:s0
-/vendor/bin/qcks                                          u:object_r:kickstart_exec:s0
 /vendor/bin/qcks.sh                                       u:object_r:kickstart_exec:s0
 /vendor/bin/smdexe                                        u:object_r:smdexe_exec:s0
 /vendor/bin/qmiproxy                                      u:object_r:qmiproxy_exec:s0
@@ -81,7 +79,6 @@
 
 # Tombstones
 /tombstones(/.*)?                                                u:object_r:tombstone_data_file:s0
-/tombstones/qcks(/.*)?                                          u:object_r:n5120_qcks_staging_file:s0
 
 # Sec-ril
 /efs/FactoryApp/keystr                                           u:object_r:efs_file:s0

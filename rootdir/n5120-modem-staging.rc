@@ -1,9 +1,4 @@
-# Run in init so layouts from older ROMs can be relabeled before QCKS starts.
-on post-fs-data
-    restorecon /tombstones
-    mkdir /tombstones/qcks 0770 system radio
-    mkdir /tombstones/qcks/modem-dump 0770 system radio
-    restorecon_recursive /tombstones/qcks
+import /system_ext/etc/init/hw/exynos4-qcks-staging.rc
 
 # TelephonyProvider's database and preferences live in device-encrypted storage.
 on property:sys.boot_completed=1

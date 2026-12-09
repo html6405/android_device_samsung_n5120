@@ -1,4 +1,5 @@
 import /vendor/etc/init/hw/init.target.usb.rc
+import /vendor/etc/init/hw/exynos4-qcks-services.rc
 
 ############################
 on init
@@ -344,15 +345,3 @@ service vendor.orientationd /vendor/bin/orientationd
     user compass
     group input
     seclabel u:r:orientationd:s0
-
-service vendor.qc_kickstart /vendor/bin/qcks s
-    class core
-    user root
-    group radio cache inet misc audio sdcard_rw log
-    seclabel u:r:kickstart:s0
-
-service vendor.qmuxd /vendor/bin/qmuxd
-    class main
-    user system
-    group radio log audio bluetooth gps log wakelock
-    seclabel u:r:qmuxd:s0

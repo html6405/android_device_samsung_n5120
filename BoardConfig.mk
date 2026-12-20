@@ -32,8 +32,8 @@ BOARD_MODEM_TYPE := mdm9x35
 TARGET_KERNEL_CONFIG := lineageos_n5120_defconfig
 
 # Filesystem
+$(call soong_config_set_bool,exynos4,static_system_e2fsck,true)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 8388608
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 11811160048
 BOARD_FLASH_BLOCK_SIZE := 2048
 TARGET_USERIMAGES_USE_EXT4 := true
@@ -44,10 +44,22 @@ TARGET_RECOVERY_DENSITY := mdpi
 TARGET_USERIMAGES_USE_F2FS := true
 RECOVERY_FSTAB_VERSION := 2
 
-# Selinux
-BOARD_SEPOLICY_DIRS += device/samsung/n5120/selinux/vendor
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/n5120/selinux/public
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/n5120/selinux/private
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    device/samsung/kona-common/selinux/vendor \
+    device/samsung/n5120/selinux/vendor
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
+    device/samsung/kona-common/selinux/public \
+    device/samsung/n5120/selinux/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+    device/samsung/kona-common/selinux/private \
+    device/samsung/n5120/selinux/private
 
 # assert
 TARGET_OTA_ASSERT_DEVICE := GT-N5120,n5120,konalte,konaltexx
+
+# Named physical partitions and target-specific labels.
+BOARD_ROOT_EXTRA_FOLDERS += firmware tombstones
+BOARD_ROOT_EXTRA_SYMLINKS := $(filter-out /data/tombstones:/tombstones,$(BOARD_ROOT_EXTRA_SYMLINKS))
+BOARD_SEPOLICY_M4DEFS += target_exynos4_partition_layout=n5120
+TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/smdk4412-common/releasetools-system-2g

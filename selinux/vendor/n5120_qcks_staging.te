@@ -1,0 +1,2 @@
+# Model-specific grants for named partition mounts and EFS node ownership.
+allow init tombstones_device_file:dir mounton;

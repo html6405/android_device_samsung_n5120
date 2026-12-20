@@ -28,7 +28,6 @@ allow kickstart toolbox_exec:file { execute read open execute_no_trans};
 # Access to /dev/block/platform/msm_sdcc.1/by-name/m9kefs2
 allow kickstart block_device:dir { getattr write search };
 
-allow kickstart shell_exec:file entrypoint;
 # ls on /data/qcks/
 allow kickstart self:capability { dac_override setuid };
 allow kickstart tombstone_data_file:file { open write getattr read setattr };

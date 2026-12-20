@@ -1,7 +1,3 @@
-type geomagneticd, domain;
-type geomagneticd_exec, exec_type, file_type;
-init_daemon_domain(geomagneticd)
-domain_trans(init, rootfs, geomagneticd)
 
 type_transition geomagneticd system_data_file:file geomagneticd_config_file;
 

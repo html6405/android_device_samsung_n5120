@@ -70,4 +70,5 @@
     <!-- Boolean to enable stk functionality on Samsung phones -->
     <bool name="config_samsung_stk">true</bool>
 
+    <bool name="config_enableAnalogDockCallRoute">true</bool>
 </resources>

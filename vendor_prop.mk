@@ -18,9 +18,5 @@
 # system.prop for n5120
 #
 PRODUCT_PROPERTY_OVERRIDES += \
-	vendor.rild.libpath=/vendor/lib/libsec-ril.so \
-	ro.telephony.default_network=9 \
-	telephony.lteOnGsmDevice=1 \
-    telephony.lteOnCdmaDevice=0 \
     ro.hdcp2.rx=tz \
     ro.com.android.dataroaming=false

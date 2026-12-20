@@ -24,10 +24,9 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := GT-N5120
 PRODUCT_MANUFACTURER := samsung
 
-# Set build fingerprint / ID / Product Name ect.
+# Preserve the stock product identity with current build property overrides.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-	PRODUCT_NAME=konaltexx \
-	TARGET_DEVICE=konalte \
-	PRIVATE_BUILD_DESC="konaltexx-user 4.4.2 KOT49H N5120XXDOD1 release-keys"
-
-BUILD_FINGERPRINT=samsung/konaltexx/konalte:4.4.2/KOT49H/N5120XXDOD1:user/release-keys
+    BuildDesc="konaltexx-user 4.4.2 KOT49H N5120XXDOD1 release-keys" \
+    BuildFingerprint=samsung/konaltexx/konalte:4.4.2/KOT49H/N5120XXDOD1:user/release-keys \
+    DeviceName=konalte \
+    DeviceProduct=konaltexx

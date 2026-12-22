@@ -1,5 +1,13 @@
 # GT-N5120 changelog
 
+## LineageOS 23.2 — 2026-12-21 (build 1797893441)
+
+- Updated shared dock routing and the in-call route picker. Verified dock selection, automatic speaker fallback and audible call volume adjustment on the GT-N5120.
+- Includes Qualcomm satellite-status normalization and ext4 quota support for adopted microSD storage. A 3D GNSS fix, SD remount with file integrity, and moving an app to the card and back were verified on the preceding build.
+- Corrected the installed SELinux label for the shared Mali graphics library.
+- Verified installation with TWRP 3.6.0_9-0, Android boot under SELinux Enforcing, SIM recognition and an active LTE transport. The installed microG and Play Store system files survived the OTA.
+- Known issues include Bluetooth HCI initialization failures and a possible stall when reformatting an already adopted microSD card.
+
 ## LineageOS 23.2 — 2026-12-20 (build 1797781999)
 
 - Added manual analog dock routing during calls. The Dock option appears when the station and its audio output are available. Docking preserves the speaker route, and undocking during a Dock call returns audio to the speaker. Verified on build 1797781999.

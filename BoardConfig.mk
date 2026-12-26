@@ -37,6 +37,7 @@ BOARD_MODEM_TYPE := mdm9x35
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineageos_n5120_defconfig
+BOARD_KERNEL_CMDLINE := $(filter-out console=%,$(BOARD_KERNEL_CMDLINE)) console=null
 
 # Filesystem
 BOARD_BOOTIMAGE_PARTITION_SIZE := 8388608
